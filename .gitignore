@@ -1,0 +1,3 @@
+src/events/templates.gen.ts
+.fixtures/
+*.tmp.mjs
