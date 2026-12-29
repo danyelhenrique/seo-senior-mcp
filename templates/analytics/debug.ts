@@ -51,7 +51,10 @@ const ICON: Record<DestinationResult["status"], string> = { sent: "✅", queued:
 
 export function logEvent(name: string, params: Params, results: DestinationResult[], warnings: string[], eventId: string) {
   const sent = results.filter((r) => r.status === "sent" || r.status === "queued").map((r) => r.destination);
-  console.groupCollapsed(`%c📊 ${name}%c ${sent.length ? "→ " + sent.join(", ") : "not sent"}${warnings.length ? "  ⚠️" : ""}`, BADGE, MUTED);
+  // The first page_view is sent by the tag itself (GTM/GA4), not by this code: it is not "not sent"
+  const byTag = !sent.length && results.some((r) => r.detail?.includes("by the tag itself"));
+  const label = sent.length ? "→ " + sent.join(", ") : byTag ? "→ sent by the tag on page load" : "not sent";
+  console.groupCollapsed(`%c📊 ${name}%c ${label}${warnings.length ? "  ⚠️" : ""}`, BADGE, MUTED);
   const doc = EVENT_DOCS[name];
   if (doc) console.log(`%c${doc.description}${doc.keyEvent ? "  (key event)" : ""}`, MUTED);
   const { items, ...rest } = params;
