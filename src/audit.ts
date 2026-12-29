@@ -273,8 +273,12 @@ export async function auditSite(siteUrl: string, opts: { limit?: number; sitemap
       const k = key(p);
       if (k) by.set(k, [...(by.get(k) ?? []), p.finalUrl]);
     }
+    // Versões de idioma da mesma página (ligadas por hreflang) podem ter o mesmo título, ex.: "DevOps"
+    const norm = (u: string) => u.replace(/\/$/, "");
+    const alternates = new Map(ok.map((p) => [norm(p.finalUrl), new Set(p.hreflang.map((h) => norm(h.href)))]));
+    const sameDocument = (list: string[]) => list.every((a) => list.every((b) => a === b || alternates.get(norm(a))?.has(norm(b))));
     for (const [k, list] of by)
-      if (list.length > 1) siteIssues.push({ severity: "warning", code, message: `${label} "${k.slice(0, 80)}" used by ${list.length} pages: ${list.slice(0, 5).join(", ")}` });
+      if (list.length > 1 && !sameDocument(list)) siteIssues.push({ severity: "warning", code, message: `${label} "${k.slice(0, 80)}" used by ${list.length} pages: ${list.slice(0, 5).join(", ")}` });
   };
   dup((p) => p.title, "duplicate-title", "Title");
   dup((p) => p.description, "duplicate-description", "Description");

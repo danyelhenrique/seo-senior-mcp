@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// Primeiro import: carrega o .env antes de config.ts ler as variáveis
+import "./env.js";
 import { spawn } from "node:child_process";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { sitemapUrls } from "./audit.js";
