@@ -31,6 +31,7 @@ Work in this order and keep the user in the loop:
 
 4. Implement, with approval
    - Code: edit the user's project yourself (metadata, canonical/hreflang, JSON-LD, sitemap, robots, internal links, image sizes, GTM snippet via gtm_install_snippet). Follow the project's conventions and run its checks.
+   - Front-end fixes (Core Web Vitals, images, fonts, scripts, accessibility): pass the seo_pagespeed and audit findings to web_guidance_for_findings, read the guides with web_guidance_get and follow their modern pattern and fallbacks instead of ad-hoc code.
    - Content: propose new titles/descriptions for low-CTR pages with the target query; never stuff keywords.
    - Measurement in code: events_plan for the site type → events_scaffold (dry run, then confirm) → wire the adapter → events_audit to add track() calls where each action is confirmed → gtm_sync_events → ga4_create_key_event and ga4_create_custom_dimension. Prefer this over click triggers in GTM: it is typed, versioned and survives redesigns.
    - Measurement in GTM only (no code access): gtm_recipe for the events that matter to the goal, gtm_consent_mode where consent is required by law.

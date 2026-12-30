@@ -14,7 +14,7 @@
     "LICENSE"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "keywords": [
     "mcp",
@@ -35,6 +35,7 @@
     "@modelcontextprotocol/sdk": "^1.32.3",
     "cheerio": "^1.2.0",
     "google-auth-library": "^11.4.1",
+    "modern-web-guidance": "^1.0.5",
     "zod": "^4.6.7"
   },
   "devDependencies": {

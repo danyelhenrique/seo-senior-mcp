@@ -48,8 +48,21 @@ It adapts to the kind of site (online store, marketplace, blog, SaaS, landing pa
 | Monitoring | `crux_history` | Up to 40 weeks of real-user LCP, INP and CLS. |
 | Monitoring | `seo_snapshot`, `seo_compare_snapshots` | Saves the SEO state of the site (and Search Console clicks) and compares it with the previous run. |
 | Monitoring | `seo_ci_check` | Regression gate for deploys; also available as the `check` CLI command. |
+| Web guidance | `web_guidance_for_findings` | Maps Core Web Vitals, Lighthouse ids and audit codes to the web-platform guides that fix them. |
+| Web guidance | `web_guidance_search`, `web_guidance_get`, `web_guidance_list` | Searches and reads Chrome's Modern Web Guidance (bundled, offline), respecting the project's `.mwgrc`. |
 
 The **`senior_seo`** prompt runs the full workflow: baseline, diagnosis, a prioritized plan, implementation with your approval, then verification.
+
+## Web guidance
+
+Finding a problem is half the job; the fix has to be good code. The server bundles [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance), the Chrome team's 200+ vetted guides on performance, CSS, HTML, accessibility, forms and security, with browser support (Baseline) and the fallbacks to keep. Nothing to install: it comes as a dependency, searches offline and does not start the guidance CLI, so no telemetry is sent.
+
+- `web_guidance_for_findings` takes what `seo_pagespeed` and `seo_audit_page` report (`render-blocking-resources`, `LARGEST_CONTENTFUL_PAINT_MS`, `INP`, `img-size-missing`…) and returns the guides to read. SEO-only findings (titles, canonicals) come back as unmapped.
+- The project's `.mwgrc` is respected: `"baseline": "newly"` (or a year) tells the agent which fallbacks to skip, and guides that rely on origin trials or still-changing features stay withheld until a person sets `allowOriginTrials` / `allowVolatileFeatures`.
+
+Code layout: `src/guidance/source.ts` is the only file that knows the package's layout; `policy.ts` reads `.mwgrc`; `service.ts` is the API the tools call; `seo-map.ts` maps findings to search queries (not to guide ids, so new guide versions keep working).
+
+Guide content © Google and contributors, CC-BY 4.0; code Apache-2.0.
 
 ## Analytics in your code
 
