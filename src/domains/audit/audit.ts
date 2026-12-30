@@ -1,5 +1,5 @@
 import { load } from "cheerio";
-import { config } from "./config.js";
+import { config } from "../../core/config.js";
 import { isAllowed } from "./robots.js";
 import { validateStructuredData, type LdIssue } from "./structured.js";
 

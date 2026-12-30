@@ -1,4 +1,4 @@
-import { gapi } from "./google.js";
+import { gapi } from "../../core/google.js";
 
 const TM = "https://tagmanager.googleapis.com/tagmanager/v2";
 /** Gatilho embutido "All Pages" (Initialization fica em 2147479573) */

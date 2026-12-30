@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
-import { pool, readRobots, sitemapUrls } from "./audit.js";
-import { config } from "./config.js";
+import { pool, readRobots, sitemapUrls } from "../audit/audit.js";
+import { config } from "../../core/config.js";
 import { inspectUrl } from "./gsc.js";
 
 type Inspection = {

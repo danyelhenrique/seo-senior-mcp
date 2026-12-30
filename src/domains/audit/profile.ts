@@ -3,7 +3,7 @@
  * renderização (HTML do servidor ou só no navegador), ferramentas de medição instaladas e o checklist do tipo.
  */
 import { fetchText, inspectPage, readRobots, sitemapUrls } from "./audit.js";
-import { GUIDES, SITE_TYPES, eventsFor, type SiteType } from "./events/catalog.js";
+import { GUIDES, SITE_TYPES, eventsFor, type SiteType } from "../events/catalog.js";
 
 const FINGERPRINTS: [string, RegExp][] = [
   ["Next.js", /\/_next\/static|__NEXT_DATA__|self\.__next_f/],

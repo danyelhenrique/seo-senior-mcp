@@ -1,8 +1,8 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { auditPage, pool, readRobots, sitemapUrls, type PageAudit } from "./audit.js";
-import { config } from "./config.js";
-import { range, searchAnalytics } from "./gsc.js";
+import { auditPage, pool, readRobots, sitemapUrls, type PageAudit } from "../audit/audit.js";
+import { config } from "../../core/config.js";
+import { range, searchAnalytics } from "../google/gsc.js";
 
 /* ---------------- Core Web Vitals: histórico (CrUX History API) ---------------- */
 

@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // Primeiro import: carrega o .env antes de config.ts ler as variáveis
-import "./env.js";
+import "./core/env.js";
 import { spawn } from "node:child_process";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { sitemapUrls } from "./audit.js";
-import { authStatus, login, logout } from "./auth.js";
-import { ciCheck } from "./monitor.js";
+import { sitemapUrls } from "./domains/audit/audit.js";
+import { authStatus, login, logout } from "./core/auth.js";
+import { ciCheck } from "./domains/monitor/monitor.js";
 import { createServer } from "./server.js";
 
 /** Abre a URL no navegador padrão (Windows, macOS ou Linux). */

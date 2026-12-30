@@ -1,5 +1,5 @@
 import { inspectPage, sitemapUrls } from "./audit.js";
-import { config } from "./config.js";
+import { config } from "../../core/config.js";
 import { isAllowed, parseRobots } from "./robots.js";
 
 /** Robôs de IA mais comuns: quem treina modelos e quem busca/cita em tempo real. */

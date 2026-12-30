@@ -60,9 +60,29 @@ Finding a problem is half the job; the fix has to be good code. The server bundl
 - `web_guidance_for_findings` takes what `seo_pagespeed` and `seo_audit_page` report (`render-blocking-resources`, `LARGEST_CONTENTFUL_PAINT_MS`, `INP`, `img-size-missing`…) and returns the guides to read. SEO-only findings (titles, canonicals) come back as unmapped.
 - The project's `.mwgrc` is respected: `"baseline": "newly"` (or a year) tells the agent which fallbacks to skip, and guides that rely on origin trials or still-changing features stay withheld until a person sets `allowOriginTrials` / `allowVolatileFeatures`.
 
-Code layout: `src/guidance/source.ts` is the only file that knows the package's layout; `policy.ts` reads `.mwgrc`; `service.ts` is the API the tools call; `seo-map.ts` maps findings to search queries (not to guide ids, so new guide versions keep working).
+The guidance code lives in `src/domains/guidance/`: `source.ts` is the only file that knows the package's layout, `policy.ts` reads `.mwgrc`, `service.ts` is the API the tools call and `seo-map.ts` maps findings to search queries (not to guide ids, so new guide versions keep working).
 
 Guide content © Google and contributors, CC-BY 4.0; code Apache-2.0.
+
+## Architecture
+
+```
+src/
+  core/      config, environment, Google sign-in and HTTP client
+  domains/   the SEO logic, with no knowledge of MCP (the CLI and CI reuse it)
+    audit/     page and site audit, robots, structured data, site profile, AI readiness, PageSpeed
+    google/    Search Console, GA4, Tag Manager, indexing (IndexNow, Bing)
+    content/   page optimization, keyword ideas, internal links
+    monitor/   snapshots, CI check, CrUX history
+    events/    analytics events: catalog, plan, scaffold, audit
+    guidance/  Modern Web Guidance
+  tools/     one file per tool group: validates input with zod and calls a domain
+  prompts/   the senior_seo workflow
+  server.ts  creates the server and registers each group
+  cli.ts     serve, auth, check
+```
+
+One rule keeps it simple: tools hold no logic, and domains never import MCP. A new area gets its own folder in `domains/` and a file in `tools/`.
 
 ## Analytics in your code
 

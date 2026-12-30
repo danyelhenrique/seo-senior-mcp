@@ -1,4 +1,4 @@
-import { enc, gapi } from "./google.js";
+import { enc, gapi } from "../../core/google.js";
 
 const WM = "https://www.googleapis.com/webmasters/v3";
 

@@ -1,4 +1,4 @@
-import { config } from "./config.js";
+import { config } from "../../core/config.js";
 
 type Audit = { id: string; title: string; score: number | null; displayValue?: string; details?: { overallSavingsMs?: number } };
 

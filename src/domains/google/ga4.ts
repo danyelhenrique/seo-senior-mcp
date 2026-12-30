@@ -1,4 +1,4 @@
-import { gapi } from "./google.js";
+import { gapi } from "../../core/google.js";
 
 const ADMIN = "https://analyticsadmin.googleapis.com/v1beta";
 const DATA = "https://analyticsdata.googleapis.com/v1beta";
