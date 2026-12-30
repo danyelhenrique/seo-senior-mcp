@@ -67,7 +67,14 @@ async function check(args: string[]) {
       opt[a.slice(2)] = v;
     } else urls.push(a);
   }
-  if (opt.sitemap) urls.push(...(await sitemapUrls(opt.sitemap, Number(opt.limit ?? 50))));
+  if (opt.sitemap) {
+    const limit = Number(opt.limit ?? 50);
+    const fromSitemap = await sitemapUrls(opt.sitemap, limit);
+    // Sitemap fora do ar ou vazio não pode virar "tudo certo" checando só as URLs avulsas
+    if (!fromSitemap.length) throw new Error(`No URLs read from ${opt.sitemap} (unreachable, invalid or empty).`);
+    if (fromSitemap.length >= limit) console.warn(`! Sitemap has ${limit}+ URLs: only the first ${limit} are checked (raise --limit).`);
+    urls.push(...fromSitemap);
+  }
   if (!urls.length) throw new Error("Give at least one URL or --sitemap <url>.\n\n" + HELP);
   const r = await ciCheck([...new Set(urls)], { baselineFile: opt.baseline, writeBaseline: opt["write-baseline"] });
   if (json) console.log(JSON.stringify(r, null, 2));

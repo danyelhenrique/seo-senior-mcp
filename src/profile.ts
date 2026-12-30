@@ -75,7 +75,8 @@ const PATTERNS: Record<SiteType, { paths?: RegExp; text?: RegExp; schema?: RegEx
   landing_page: {},
   portfolio: {
     paths: /\/(projects?|projetos?|portfolio|work|trabalhos|cases)\b/i,
-    text: /portf[oó]lio|my work|meus trabalhos|hire me|me contrate|freelancer|designer|developer|desenvolvedor/i,
+    // Só o texto da home: "Portfólio" num link da página Sobre ou "desenvolvedor" num blog técnico não fazem um portfólio
+    text: /my work|meus trabalhos|selected work|trabalhos selecionados|hire me|me contrate|available for (freelance|work)|dispon[ií]vel para (projetos|freelas?)/i,
     schema: /^(Person|ProfilePage)$/,
   },
   local_business: {
@@ -121,6 +122,7 @@ export async function profileSite(siteUrl: string, samplePages = 6) {
   const all = [home, ...pages];
   const schemaTypes = [...new Set(all.flatMap((p) => p.audit.jsonLd.types))];
   const text = all.map((p) => p.text.slice(0, 20000)).join("\n");
+  const homeText = home.text.slice(0, 20000);
 
   const scores = SITE_TYPES.map((type) => {
     const pat = PATTERNS[type];
@@ -134,7 +136,7 @@ export async function profileSite(siteUrl: string, samplePages = 6) {
       }
     }
     if (pat.text) {
-      const m = text.match(pat.text);
+      const m = (type === "portfolio" ? homeText : text).match(pat.text);
       if (m) {
         score += 2;
         evidence.push(`text: "${m[0]}"`);
@@ -159,6 +161,19 @@ export async function profileSite(siteUrl: string, samplePages = 6) {
   if (get("marketplace").score && get("ecommerce").score >= 3) get("marketplace").score += 2;
   else get("marketplace").score = Math.min(get("marketplace").score, 1);
   if (platforms.includes("Docusaurus")) get("docs").score += 4;
+  // Blog: a maior parte do sitemap são posts. Person/ProfilePage num blog é o autor, não um portfólio
+  const blogShare = urls.length ? paths.filter((p) => PATTERNS.blog.paths!.test(p)).length / urls.length : 0;
+  if (blogShare >= 0.3) {
+    get("blog").score += 3;
+    get("blog").evidence.push(`${Math.round(blogShare * 100)}% of the sitemap are posts`);
+  }
+  const blogSchema = schemaTypes.some((t) => PATTERNS.blog.schema!.test(t));
+  const pf = get("portfolio");
+  if ((blogSchema || blogShare >= 0.3) && pf.evidence.some((e) => e.startsWith("structured data"))) {
+    pf.score -= 4;
+    pf.evidence = pf.evidence.filter((e) => !e.startsWith("structured data"));
+    pf.evidence.push("Person/ProfilePage ignored: the site has articles (author markup)");
+  }
   // Landing page: poucas URLs e formulário/CTA na home
   const forms = (html.match(/<form\b/gi) ?? []).length;
   if (urls.length <= 5) {

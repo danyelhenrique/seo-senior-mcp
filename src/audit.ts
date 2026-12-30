@@ -36,6 +36,13 @@ export interface PageAudit {
   issues: Issue[];
 }
 
+/**
+ * Título ou h1 de página "não encontrada" (pt, en, es), sempre no começo: "Post não encontrado",
+ * "Page not found", "404". Não pega "Arquivo não encontrado ao rodar npm" nem "Erro: module not found".
+ */
+const SOFT_404 =
+  /^(?:404\b|err(?:or|o) 404|(?:(?:page|post|article|p[áa]gina|artigo|art[íi]culo)\s+)?(?:not found|n[ãa]o encontrad[oa]|no encontrad[oa])|(?:page|post) (?:does not|doesn['’]t) exist|p[áa]gina (?:n[ãa]o existe|inexistente))/i;
+
 const UA = () => ({ "User-Agent": config.userAgent, Accept: "text/html,application/xhtml+xml" });
 
 export async function fetchText(url: string, accept = "text/html") {
@@ -137,6 +144,11 @@ export async function inspectPage(url: string): Promise<InspectedPage> {
 
   // ---------- Regras ----------
   if (res.status >= 400) add("error", "http-error", `HTTP ${res.status}.`);
+  // Soft 404: responde 200, mas a página diz que não existe. Pouco texto evita falso positivo em
+  // artigos sobre o erro ("Como corrigir 404 no Nginx")
+  const notFoundText = wordCount < 400 ? [title ?? "", h1[0] ?? ""].map((t) => t.trim()).find((t) => SOFT_404.test(t)) : undefined;
+  if (res.status < 400 && notFoundText)
+    add("error", "soft-404", `Returns HTTP ${res.status} but looks like a "not found" page ("${notFoundText.slice(0, 60)}"). Return 404 (or 410) so it is not indexed.`);
   if (res.redirected) add("notice", "redirected", `Redirects to ${finalUrl}. Link to the final URL directly.`);
   if (timeMs > 1500) add("warning", "slow-response", `HTML took ${timeMs} ms (aim for < 800 ms TTFB+download).`);
   if (!title) add("error", "title-missing", "Missing <title>.");

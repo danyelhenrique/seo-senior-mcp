@@ -154,7 +154,7 @@ function gate(p: PageAudit, baseline?: Record<string, Partial<PageAudit>>): Chec
   if (!p.title) add("title", "missing <title>");
   if (!p.canonical) add("canonical", "missing canonical");
   if (p.jsonLd.errors.length) add("jsonld", `invalid JSON-LD: ${p.jsonLd.errors.join("; ")}`);
-  for (const i of p.issues) if (i.code === "jsonld-required") add("jsonld-required", i.message);
+  for (const i of p.issues) if (i.code === "jsonld-required" || i.code === "soft-404") add(i.code, i.message);
   const base = baseline?.[p.url];
   if (base) {
     if (base.canonical && base.canonical !== p.canonical) add("canonical-changed", `${base.canonical} → ${p.canonical}`);
