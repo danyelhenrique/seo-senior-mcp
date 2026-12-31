@@ -88,6 +88,10 @@ Todas as ferramentas: [Referência das ferramentas](https://github.com/danyelhen
 - Os tokens ficam na sua máquina (`~/.seo-senior-mcp`, legível só pelo seu usuário). O servidor só conversa com as APIs do Google, do Bing e do IndexNow e com os sites que você pedir para auditar.
 - Sem telemetria.
 
+## Autor
+
+Feito por [Danyel Henrique](https://danyelhenrique.tech). Escrevo sobre SEO, desenvolvimento web e este projeto no meu blog, o [Big Steppers](https://bigsteppers.com.br/): leia [o artigo completo sobre o seo-senior-mcp](https://bigsteppers.com.br/post/seo-senior-mcp).
+
 ## Licença
 
 [MIT](https://github.com/danyelhenrique/seo-senior-mcp/blob/main/LICENSE). O conteúdo dos guias do [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance) embutido é © Google e colaboradores, CC-BY 4.0.

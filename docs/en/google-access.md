@@ -107,7 +107,7 @@ You can also put both in a `.env` file in the folder where you run the command.
 The browser opens on Google's sign-in page:
 
 1. Pick the account that has access to your Search Console, GA4 and Tag Manager.
-2. Google says **"Google hasn't verified this app"**. That is expected for your own client: click **Continue** (on some accounts the link is **Advanced → Go to SEO MCP (unsafe)**). The "app" is the client you just created.
+2. Google says **"Google hasn't verified this app"**. That is expected for your own client: click **Continue**. After you publish the app (step 3) the screen changes: a red box says to continue only if you trust the developer (you), with the link **Go to SEO MCP (unsafe)**. Click it. On older screens the same link is under **Advanced**. The "app" is the client you just created.
 
 <!-- screenshot: oauth-unverified-warning.png | Google hasn't verified this app warning with the Continue button -->
 ![Google hasn't verified this app warning with the Continue button](../images/oauth-unverified-warning.png)

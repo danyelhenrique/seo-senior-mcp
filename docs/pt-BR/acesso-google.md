@@ -107,7 +107,7 @@ Você também pode colocar os dois num arquivo `.env` na pasta onde roda o coman
 O navegador abre na tela de login do Google:
 
 1. Escolha a conta que tem acesso ao seu Search Console, GA4 e Tag Manager.
-2. O Google diz **"O Google não verificou este app"**. Isso é esperado para um cliente seu: clique em **Continuar** (em algumas contas o link é **Avançado → Acessar SEO MCP (não seguro)**). O "app" é o cliente que você acabou de criar.
+2. O Google diz **"O Google não verificou este app"**. Isso é esperado para um cliente seu: clique em **Continuar**. Depois que você publica o app (passo 3) a tela muda: uma caixa vermelha diz para continuar só se você confia no desenvolvedor (você mesmo), com o link **Go to SEO MCP (unsafe)** (Acessar SEO MCP (não seguro)). Clique nele. Em telas mais antigas o mesmo link fica em **Avançado**. O "app" é o cliente que você acabou de criar.
 
 <!-- screenshot: oauth-unverified-warning.png | Aviso "O Google não verificou este app" com o botão Continue -->
 ![Aviso "O Google não verificou este app" com o botão Continue](../images/oauth-unverified-warning.png)
