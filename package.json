@@ -1,16 +1,27 @@
 {
   "name": "seo-senior-mcp",
   "version": "0.1.0",
-  "description": "MCP server that works like a senior SEO: audits any site, reads Google Search Console, GA4 and PageSpeed, and manages Google Tag Manager with dry-run + confirmation.",
+  "description": "MCP server that works like a senior SEO: audits any site, reads Google Search Console, GA4, PageSpeed and CrUX, manages Google Tag Manager with dry-run + confirmation, and points your agent to Chrome's Modern Web Guidance to fix what it finds.",
   "type": "module",
   "license": "MIT",
+  "author": "Danyel Henrique (https://danyelhenrique.tech)",
+  "homepage": "https://github.com/danyelhenrique/seo-senior-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/danyelhenrique/seo-senior-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/danyelhenrique/seo-senior-mcp/issues"
+  },
   "bin": {
     "seo-senior-mcp": "dist/cli.js"
   },
   "main": "dist/index.js",
+  "types": "dist/index.d.ts",
   "files": [
     "dist",
     "README.md",
+    "README.pt-BR.md",
     "LICENSE"
   ],
   "engines": {
@@ -22,14 +33,23 @@
     "google-search-console",
     "google-tag-manager",
     "ga4",
-    "pagespeed"
+    "pagespeed",
+    "mcp-server",
+    "model-context-protocol",
+    "claude",
+    "cursor",
+    "core-web-vitals",
+    "crux",
+    "seo-audit",
+    "modern-web-guidance"
   ],
   "scripts": {
     "gen": "node scripts/gen-templates.mjs",
     "build": "npm run gen && tsc -p tsconfig.templates.json && tsc -p tsconfig.json",
     "typecheck": "npm run gen && tsc -p tsconfig.templates.json && tsc --noEmit -p tsconfig.json",
     "dev": "tsx src/cli.ts",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "docs:images": "node scripts/docs-images.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
