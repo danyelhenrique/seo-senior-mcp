@@ -23,6 +23,7 @@ There are two ways to connect:
 3. Give it a name, for example `seo-mcp`, and click **Create**. Make sure it is selected in the picker afterwards.
 
 <!-- screenshot: gcp-new-project.png | Google Cloud project picker with the New project button -->
+![Google Cloud project picker with the New project button](../images/gcp-new-project.png)
 
 A project costs nothing. You do not need to add billing for these APIs.
 
@@ -41,7 +42,8 @@ Open each link below with your project selected and click **Enable**:
 
 If a link does not open the right page, go to **APIs & Services → Library** and search for the name.
 
-<!-- screenshot: gcp-enable-api.png | API Library page for the Google Search Console API with the Enable button -->
+<!-- screenshot: gcp-enable-api.png | An API page in the API Library with the Enable button -->
+![An API page in the API Library with the Enable button](../images/gcp-enable-api.png)
 
 ### Step 3. Set up the Google Auth Platform
 
@@ -52,16 +54,22 @@ Google calls the sign-in settings the **Google Auth Platform** (older guides cal
 3. **Audience:** choose **External**. If your console offers **Personal**, it also works for a client only you use, and its sign-in does not expire after 7 days.
 4. **Contact information:** your e-mail. Accept the policy and click **Create**.
 
-<!-- screenshot: gcp-auth-get-started.png | Google Auth Platform overview with the Get started button -->
+Once set up, the left menu has **Overview, Branding, Audience, Clients, Data Access** and **Verification Center**:
+
+<!-- screenshot: gcp-auth-menu.png | Google Auth Platform menu with Overview, Branding, Audience, Clients and Data Access -->
+![Google Auth Platform menu with Overview, Branding, Audience, Clients and Data Access](../images/gcp-auth-menu.png)
 
 Then open [**Audience**](https://console.cloud.google.com/auth/audience):
 
 - Under **Test users**, click **Add users**, add your own Google e-mail and **Save**.
 - Under **Publishing status**, click **Publish app** to move it to **In production**.
 
+If **Publish app** is greyed out with a note asking you to complete Branding, open [**Branding**](https://console.cloud.google.com/auth/branding), fill in the app name, the user support e-mail and the developer contact e-mail, click **Save**, and come back.
+
 Why publish: while the app is in **Testing**, Google expires your sign-in after **7 days** and you would have to log in again every week. Publishing a personal app does not make it public and does not require Google's review for your own use; Google only shows an "unverified app" warning when you sign in (step 5).
 
 <!-- screenshot: gcp-auth-audience.png | Audience page with Test users and the Publish app button -->
+![Audience page with Test users and the Publish app button](../images/gcp-auth-audience.png)
 
 ### Step 4. Create the OAuth client
 
@@ -70,6 +78,7 @@ Why publish: while the app is in **Testing**, Google expires your sign-in after 
 3. Copy the **Client ID** and the **Client secret**. Download the JSON too: Google may show the secret only once.
 
 <!-- screenshot: gcp-auth-create-client.png | Create OAuth client ID form with Desktop app selected -->
+![Create OAuth client ID form with Desktop app selected](../images/gcp-auth-create-client.png)
 
 Treat the secret like a password: never commit it or paste it in chats or issues.
 
@@ -98,11 +107,15 @@ You can also put both in a `.env` file in the folder where you run the command.
 The browser opens on Google's sign-in page:
 
 1. Pick the account that has access to your Search Console, GA4 and Tag Manager.
-2. Google says **"Google hasn't verified this app"**. That is expected for your own client: click **Advanced → Go to SEO MCP (unsafe)**. The "app" is the client you just created.
-3. Tick every permission and click **Continue**.
+2. Google says **"Google hasn't verified this app"**. That is expected for your own client: click **Continue** (on some accounts the link is **Advanced → Go to SEO MCP (unsafe)**). The "app" is the client you just created.
 
-<!-- screenshot: oauth-unverified-warning.png | Google hasn't verified this app warning with Advanced and Go to app links -->
-<!-- screenshot: oauth-consent-scopes.png | Consent screen listing Search Console, Tag Manager and Analytics permissions -->
+<!-- screenshot: oauth-unverified-warning.png | Google hasn't verified this app warning with the Continue button -->
+![Google hasn't verified this app warning with the Continue button](../images/oauth-unverified-warning.png)
+
+3. Click **Select all** (or tick every permission) and click **Continue**. If you leave one out, the tools of that service fail with a permission error.
+
+<!-- screenshot: oauth-consent-scopes.png | Consent screen with Select all and the permission checkboxes -->
+![Consent screen with Select all and the permission checkboxes](../images/oauth-consent-scopes.png)
 
 The terminal prints `Signed in.` The token is saved in `~/.seo-senior-mcp/oauth-token.json`, readable only by your user.
 
@@ -132,8 +145,11 @@ Use this on servers and in CI, or when you want the server to see only specific 
 | GA4 | **Admin → Property access management → + → Add users** | **Editor** (Viewer for read only) |
 
 <!-- screenshot: gsc-users-add.png | Search Console Users and permissions page with the Add user button -->
+![Search Console Users and permissions page with the Add user button](../images/gsc-users-add.png)
 <!-- screenshot: gtm-user-management.png | Tag Manager Admin page with User Management highlighted -->
+![Tag Manager Admin page with User Management highlighted](../images/gtm-user-management.png)
 <!-- screenshot: ga4-access-management.png | GA4 Admin with Property access management highlighted -->
+![GA4 Admin with Property access management highlighted](../images/ga4-access-management.png)
 
 4. Set two variables in the server config:
 

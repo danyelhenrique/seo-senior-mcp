@@ -1,4 +1,6 @@
-# seo-senior-mcp
+<p align="center"><img src="https://raw.githubusercontent.com/danyelhenrique/seo-senior-mcp/main/assets/banner.png" alt="seo-senior-mcp" width="100%"></p>
+
+<h1 align="center">seo-senior-mcp</h1>
 
 [![npm](https://img.shields.io/npm/v/seo-senior-mcp)](https://www.npmjs.com/package/seo-senior-mcp)
 [![ci](https://github.com/danyelhenrique/seo-senior-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/danyelhenrique/seo-senior-mcp/actions/workflows/ci.yml)

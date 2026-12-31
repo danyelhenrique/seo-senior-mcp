@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="seo-senior-mcp">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#17263F"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4ADE80"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="handle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14B8A6"/>
+      <stop offset="1" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <clipPath id="inside"><circle cx="224" cy="224" r="111"/></clipPath>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <line x1="318" y1="318" x2="408" y2="408" stroke="url(#handle)" stroke-width="56" stroke-linecap="round"/>
+  <circle cx="224" cy="224" r="111" fill="#0E1A2E"/>
+  <g clip-path="url(#inside)">
+    <rect x="152" y="246" width="34" height="120" rx="9" fill="#FFFFFF" opacity=".28"/>
+    <rect x="207" y="204" width="34" height="162" rx="9" fill="#FFFFFF" opacity=".55"/>
+    <rect x="262" y="168" width="34" height="200" rx="9" fill="url(#lens)"/>
+  </g>
+  <path d="M279 134 L301 159 H257 Z" fill="#4ADE80"/>
+  <circle cx="224" cy="224" r="128" fill="none" stroke="url(#lens)" stroke-width="34"/>
+</svg>

@@ -10,10 +10,11 @@ Sem chave, o `seo_pagespeed` divide uma cota anônima pequena e pode falhar com 
 
 1. No seu projeto do Google Cloud, ative a [PageSpeed Insights API](https://console.cloud.google.com/apis/library/pagespeedonline.googleapis.com) e a [Chrome UX Report API](https://console.cloud.google.com/apis/library/chromeuxreport.googleapis.com).
 2. Abra [**APIs & Services → Credentials**](https://console.cloud.google.com/apis/credentials) → **Create credentials → API key**.
-3. Abra a chave nova. Em **API restrictions**, escolha **Restrict key**, marque **PageSpeed Insights API** e **Chrome UX Report API** e clique em **Save**. Deixe **Application restrictions** em *None*: as chamadas saem da sua máquina ou do CI, não de um site.
+3. Abra a chave nova. Em **API restrictions** (nos consoles mais novos: **APIs that can be accessed using this key**), abra **Select API restrictions**, marque **PageSpeed Insights API** e **Chrome UX Report API**, clique em **OK** e depois em **Save**. A lista só mostra as APIs ativadas no projeto (passo 1). Deixe **Application restrictions** em *None*: as chamadas saem da sua máquina ou do CI, não de um site.
 4. Defina a chave como `PAGESPEED_API_KEY`. O `crux_history` usa `CRUX_API_KEY` se você definir uma, senão usa esta.
 
-<!-- screenshot: gcp-api-key-restrict.png | Página da chave de API com as restrições PageSpeed Insights API e Chrome UX Report API -->
+<!-- screenshot: gcp-api-key-restrict.png | Página Edit API key com a lista Select API restrictions aberta e a Chrome UX Report API marcada -->
+![Página Edit API key com a lista Select API restrictions aberta e a Chrome UX Report API marcada](../images/gcp-api-key-restrict.png)
 
 ## Bing Webmaster Tools
 
@@ -24,7 +25,8 @@ O índice do Bing também alimenta o Copilot e outras buscas com IA. As ferramen
 3. Clique em **API Key → Generate API Key**. É uma chave por usuário.
 4. Defina-a como `BING_WEBMASTER_API_KEY`.
 
-<!-- screenshot: bing-api-access.png | Settings do Bing Webmaster Tools com API access e Generate API Key -->
+<!-- screenshot: bing-api-access.png | Painel Settings do Bing Webmaster Tools com API access em destaque -->
+![Painel Settings do Bing Webmaster Tools com API access em destaque](../images/bing-api-access.png)
 
 ## IndexNow
 
